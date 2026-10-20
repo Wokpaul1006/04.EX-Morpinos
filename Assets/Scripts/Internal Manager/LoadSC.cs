@@ -32,4 +32,31 @@ public class LoadSC : MonoBehaviour
         loadSlide.value += loadSpd * Time.deltaTime * 10;
         StartCoroutine(RunLoad());
     }
+      public void OnToWebsite()
+  {
+      Application.OpenURL("https://sadekgame.wordpress.com/contact-about/");
+  }
+  private void ONupdateTips()
+  {
+      switch (loadingState)
+      {
+          case 0:
+              loadingTpdsTxt.text = "Loading";
+              break;
+          case 1:
+              loadingTpdsTxt.text = "Loading.";
+              break;
+          case 2:
+              loadingTpdsTxt.text = "Loading..";
+              break;
+              case 3:
+              loadingTpdsTxt.text = "Loading...";
+              break;
+          case 4:
+              loadingTpdsTxt.text = "Loading...";
+              break;
+      }
+      if (loadingState == 4) loadingState = 0;
+      else loadingState++;
+  }
 }
