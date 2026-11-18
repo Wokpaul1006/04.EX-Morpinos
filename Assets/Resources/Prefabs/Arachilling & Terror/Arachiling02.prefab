@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 81f41cb4c2d7a584a9ee68418398b620, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -172,4 +172,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   poops: {fileID: 1446520158432768604, guid: 8522a332cc8e09643ae2c96aa76083a0, type: 3}
+  gems: {fileID: 1446520158432768604, guid: d564293b43948af469f8f34e098e3be2, type: 3}
   nextStraitToSpawn: {fileID: 7169791240383343307, guid: d5d1ac453af21624ca8dfa7df8cb1da9, type: 3}

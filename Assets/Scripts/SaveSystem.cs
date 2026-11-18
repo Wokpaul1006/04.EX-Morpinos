@@ -15,6 +15,7 @@ public class SaveSystem : MonoBehaviour
     }
     private void Start()
     {
+        print("in start SaveSys");
         dataCtr.OnLoadMorpinos();
     }
     #region Handle Save JSON
@@ -82,6 +83,12 @@ public class SaveSystem : MonoBehaviour
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(path, json);
     }
+    public void OnSaveDefStruct(int type)
+    {
+        MorpinosData data = Load();
+        if (type == 0) data.protectpinosOnScreen += 1;
+        else if (type == 1) data.protectpinosOnScreen += 1;
+    }
     public void OnSaveStruct(int order, int amount)
     {
         MorpinosData data = Load();
@@ -97,37 +104,51 @@ public class SaveSystem : MonoBehaviour
         {
             data.genopinosOnScreen = amount;
         }
+        else if (order == 3)
+        {
+            data.absorpinosOnScreen = amount;
+        }
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(path, json);
     }
     public void OnReset()
     {
         MorpinosData data = Load();
-        int[]a = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-        data.creeplingOnScreen = a;
-        int[]b = { 0, 0, 0, 0, 0 };
-        data.terrorOnScreen = b;
-        data.araOnscreen = b;
-        int[]c = { 0, 0, 0, 0, 0 };
-        data.primaOnScreen = c;
-        data.megaOnScreen = c;
-        int[] d = { 0, 0, 0 };
-        data.drakiOnScreen = d;
-        data.terraOnScreen = d;
-        data.gigantOnScreen = d;
+        int[]a = { 0, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+        int[]b = { -1, -1, -1, -1, -1 };
+        int[]c = { -1, -1, -1, -1, -1 };
+        int[] d = { -1, -1, -1 };
+
+        OnSaveCreep(a);
+        OnSaveAra(b);
+        OnSaveTerror(b);
+        OnSaveDraki(d);
+        OnSavePrima(c);
+        OnSaveMega(c);
+        OnSaveGigant(d);
+        OnSaveTerra(d);
+
+        print(string.Join(", ", data.creeplingOnScreen));
+
+        Application.Quit();
     }
     #endregion
     public MorpinosData Load()
     {
         if (File.Exists(path))
         {
-            print("in loaded");
             string json = File.ReadAllText(path);
             return JsonUtility.FromJson<MorpinosData>(json);
         }
         else
         {
-            Debug.Log("No save file found");
+            // 1. Create default data
+            MorpinosData defaultData = new MorpinosData();
+
+            // 2. THIS creates and saves the file to your hard drive so it's there next time!
+            string json = JsonUtility.ToJson(defaultData, true);
+            File.WriteAllText(path, json);
+
             return new MorpinosData();
         }
     }

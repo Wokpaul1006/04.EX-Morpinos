@@ -35,7 +35,8 @@ public class DataSC : MonoBehaviour
     [HideInInspector] public int pPrima0, pPrima1, pPrima2, pPrima3;
     [HideInInspector] public int pTerra0, pTerra1, pTerra2;
     [HideInInspector] public int pGigan0, pGigan1, pGigan2;
-    [HideInInspector] public int pStructHive, pStructEssensePool, pSructMoneyMine;
+    [HideInInspector] public int pProtect, pProject;
+    [HideInInspector] public int pOverex, pNuclei, pAbsort, pGene;
 
     [HideInInspector] public int pEggBonusRate, pEggBonusAmount, pCoinBonusVaue;
 
@@ -61,7 +62,6 @@ public class DataSC : MonoBehaviour
         {
             LoadOldPlayer();
         }
-        ///infor = GameObject.Find("GenMN").GetComponent<PlayerInforSC>();
     }
 
     #endregion
@@ -90,6 +90,7 @@ public class DataSC : MonoBehaviour
         PlayerPrefs.SetInt("BonusRate", 0);
         PlayerPrefs.SetInt("BonusCointValue", 0);
 
+
         Invoke("LoadOldPlayer", 3f); //De tam thoi
     }
     private void LoadOldPlayer()
@@ -115,6 +116,8 @@ public class DataSC : MonoBehaviour
     public void OnLoadMorpinos()
     {
         MorpinosData dataLoad = saveSys.Load();
+
+        print(string.Join(", ", dataLoad.creeplingOnScreen));
 
         pCreep0 = dataLoad.creeplingOnScreen[0];
         pCreep1 = dataLoad.creeplingOnScreen[1];
@@ -153,19 +156,27 @@ public class DataSC : MonoBehaviour
         pTerra0 = dataLoad.terraOnScreen[0];
         pTerra1 = dataLoad.terraOnScreen[1];
         pTerra2 = dataLoad.terraOnScreen[2];
+        pProtect = dataLoad.protectpinosOnScreen;
+        pProject = dataLoad.projectpinosOnScreen;
+        pOverex = dataLoad.imperatosOnScreen;
+        pNuclei = dataLoad.nuclepinosOnScreen;
+        pGene = dataLoad.genopinosOnScreen;
+        pAbsort = dataLoad.absorpinosOnScreen;
+
     }
     public void DataDelete()
     {
         PlayerPrefs.DeleteAll();
         OnResetJSON();
-        SetNewPlayer();
-        //infor.GetPlayerData();
     }
     public void UploadPlayerData()
     {
         //Sent core data to Server
     }
-    private void OnResetJSON() { saveSys.OnReset(); }
+    private void OnResetJSON() 
+    {
+        print(" in OnResetJSON");
+        saveSys.OnReset(); }
     #endregion
 
     #region Data Update
@@ -177,8 +188,6 @@ public class DataSC : MonoBehaviour
         tempTotalScore = pTotalScore + currencyToPlus;
         PlayerPrefs.SetInt("Totalscore", tempTotalScore);
         pTotalScore = PlayerPrefs.GetInt("Totalscore");
-
-        print("pTotalScore in data = " + pTotalScore);
     }
     public void UpdateTotalGem(int gems)
     {
@@ -440,6 +449,40 @@ public class DataSC : MonoBehaviour
             }
         }
     }
+    public void OnUpdateStruct(int  breedOrder)
+    {
+        if (breedOrder == 0)
+        {
+            pProtect += 1;
+            OnSaveDefStruct(0);
+        }
+        else if (breedOrder == 1) 
+        {
+            pProject += 1;
+            OnSaveDefStruct(1);
+
+        }
+        else if(breedOrder == 2)
+        {
+            pNuclei += 1;
+            OnSaveStruct(1, pNuclei);
+        }
+        else if(breedOrder == 3)
+        {
+            pGene += 1;
+            OnSaveStruct(2, pGene);
+        }
+        else if (breedOrder == 4)
+        {
+            pAbsort += 1;
+            OnSaveStruct(3, pAbsort);
+        }
+        else if (breedOrder == 5)
+        {
+            pOverex += 1;
+            OnSaveStruct(0, pOverex);
+        }
+    }
     #endregion
 
     #region Checking Zone
@@ -501,6 +544,14 @@ public class DataSC : MonoBehaviour
     {
         int[] a = { pDraki0, pDraki1, pDraki2 };
         saveSys.OnSaveDraki(a);
+    }
+    private void OnSaveDefStruct(int a)
+    {
+        saveSys.OnSaveDefStruct(a);
+    }
+    private void OnSaveStruct(int a, int b)
+    {
+        saveSys.OnSaveStruct(a, b);
     }
     #endregion
 }

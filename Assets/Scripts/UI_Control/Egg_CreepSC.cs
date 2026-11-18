@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class Egg_CreepSC : MonoBehaviour
 {
@@ -24,7 +25,6 @@ public class Egg_CreepSC : MonoBehaviour
     }
     private void OnMouseDown()
     {
-        print("on mouse down");
         countToHatch++;
         if(eggStraitTier == 0)
         {

@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: a097597faf6571f4694099dd433e47d0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -123,7 +123,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 4.84}
+    oldSize: {x: 5.12, y: 5.06}
     newSize: {x: 5.12, y: 4.98}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -172,4 +172,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   poops: {fileID: 1446520158432768604, guid: 8522a332cc8e09643ae2c96aa76083a0, type: 3}
+  gems: {fileID: 1446520158432768604, guid: d564293b43948af469f8f34e098e3be2, type: 3}
   nextStraitToSpawn: {fileID: 5250758634657297771, guid: fc3003d43967e374a8dafec820b76c2b, type: 3}

@@ -4,7 +4,7 @@ using UnityEngine;
 using DG.Tweening;
 public class MorpinosSC : MonoBehaviour
 {
-    [SerializeField] internal GameObject poops;
+    [SerializeField] internal GameObject poops, gems;
     internal MergeSC mergeCtr;
     Vector3 mousePos;
     internal string morpinosName, morpinosStrait;
@@ -18,6 +18,7 @@ public class MorpinosSC : MonoBehaviour
         prepairWalk = 0;
         isAllowWalk = true;
         mergeCtr = GameObject.Find("MergeMN").GetComponent<MergeSC>();
+        InvokeRepeating(nameof(WaitForPoop), 0f, 2f);
     }
     internal void Update()
     {
@@ -49,10 +50,7 @@ public class MorpinosSC : MonoBehaviour
             transform.DOMove(targetToMove, 1f);
             gameObject.transform.localScale = new Vector3(-gameObject.transform.localScale.x, gameObject.transform.localScale.y, 0);
 
-            if (isRandPoop() >= 5)
-            {
-                Instantiate(poops, gameObject.transform.position, Quaternion.identity);
-            }
+
         }
     }
     internal void OnMouseDown()
@@ -68,5 +66,9 @@ public class MorpinosSC : MonoBehaviour
     internal int isRandPoop()
     {
         return Random.Range(0, 10);
+    }
+    internal void WaitForPoop()
+    {
+        if (isRandPoop() < 8) Instantiate(poops, gameObject.transform.position, Quaternion.identity);
     }
 }

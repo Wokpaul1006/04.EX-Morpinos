@@ -7,9 +7,12 @@ public class PlayerInforSC : MonoBehaviour
 {
     [SerializeField] Text pName, pStrenght, pMoney, pGems;
     [HideInInspector] DataSC data;
+    [SerializeField] PowerCountSC strenghtDetailPanel;
+
     private void Awake()
     {
         data = GameObject.Find("GenMN").GetComponent<DataSC>();
+        ShowPanelDetail(false);
     }
     private void OnEnable()
     {
@@ -18,4 +21,13 @@ public class PlayerInforSC : MonoBehaviour
         pMoney.text = data.pCoin.ToString();
         pGems.text = data.pGems.ToString();
     }
+    public void OnEditFarmName()
+    {
+
+    }
+    public void ShowPanelDetail(bool isShow)
+    {
+        strenghtDetailPanel.gameObject.SetActive(isShow);
+    }
+
 }

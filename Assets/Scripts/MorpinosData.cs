@@ -5,15 +5,18 @@ using UnityEngine;
 [System.Serializable]
 public class MorpinosData
 {
-    public int[] creeplingOnScreen = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-    public int[] araOnscreen = {0,0,0,0,0};
-    public int[] terrorOnScreen = { 0, 0, 0, 0, 0 };
-    public int[] megaOnScreen = { 0, 0, 0, 0 };
-    public int[] primaOnScreen = { 0, 0, 0, 0, 0 };
-    public int[] gigantOnScreen = { 0, 0, 0 };
-    public int[] terraOnScreen = { 0, 0, 0 };
-    public int[] drakiOnScreen = { 0, 0, 0 };
-    public int imperatosOnScreen = 0;
-    public int nuclepinosOnScreen = 0;
-    public int genopinosOnScreen = 0;
+    public int[] creeplingOnScreen = { 0, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public int[] araOnscreen = { -1, -1, -1, -1, -1 };
+    public int[] terrorOnScreen = { -1, -1, -1, -1, -1 };
+    public int[] megaOnScreen = { -1, -1, -1, -1 };
+    public int[] primaOnScreen = { -1, -1, -1, -1 };
+    public int[] gigantOnScreen = { -1, -1, -1 };
+    public int[] terraOnScreen = { -1, -1, -1 };
+    public int[] drakiOnScreen = { -1, -1, -1 };
+    public int imperatosOnScreen = -1;
+    public int nuclepinosOnScreen = -1;
+    public int genopinosOnScreen = -1;
+    public int absorpinosOnScreen = -1;
+    public int protectpinosOnScreen = -1;
+    public int projectpinosOnScreen = -1;
 }

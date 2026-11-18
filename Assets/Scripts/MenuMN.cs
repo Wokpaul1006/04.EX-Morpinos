@@ -11,27 +11,17 @@ public class MenuMN : MonoBehaviour
 
     [SerializeField] Text curMoney, curGems, curPower;
     [SerializeField] Text curSpawnBoost, curSpawnAmount;
+    [SerializeField] Slider eggSpawnProgressSlide;
+    [SerializeField] Image eggToSpawnImg;
+
+    int spawRate = 5;
     void Start()
     {
         genCtr = GameObject.Find("GenMN").GetComponent<GenControlSC>();
         dataCtr = GameObject.Find("GenMN").GetComponent<DataSC>();
         HideAllPanels();
         OnUpdateUI();
-    }
-    void HideAllPanels()
-    {
-        for (int i = 0; i < uiPanels.Count; i++)
-        {
-            uiPanels[i].gameObject.SetActive(false);
-        }
-    }
-    public void HidePanel(int panelOrder) => uiPanels[panelOrder].gameObject.SetActive(false);
-    public void OnShowPanel(int panelOrder) => uiPanels[panelOrder].gameObject.SetActive(true);
-    public void OnCallShowSetting() => genCtr.OnShowSetting(true);
-    public void OnShowPlayerInfor() => genCtr.OnShowInfor(true);
-    public void OnUpdateCurPowerUI(int value)
-    {
-        curPower.text = value.ToString();
+        eggSpawnProgressSlide.maxValue = spawRate;
     }
     public void OnUpdateUI()
     {
@@ -40,6 +30,17 @@ public class MenuMN : MonoBehaviour
         curSpawnBoost.text = dataCtr.pEggBonusRate.ToString();
         curSpawnAmount.text = dataCtr.pEggBonusAmount.ToString();
     }
+    public void OnUpdateCurPowerUI(int value) => curPower.text = value.ToString();
+    public void OnUpdateSpawnProgressBar(float spawnRateCount)
+    {
+        eggSpawnProgressSlide.value = spawnRateCount;
+    }
+    #region Panel Handlers
+    void HideAllPanels() { for (int i = 0; i < uiPanels.Count; i++) uiPanels[i].gameObject.SetActive(false); }
+    public void HidePanel(int panelOrder) => uiPanels[panelOrder].gameObject.SetActive(false);
+    public void OnShowPanel(int panelOrder) => uiPanels[panelOrder].gameObject.SetActive(true);
+    public void OnCallShowSetting() => genCtr.OnShowSetting(true);
+    public void OnShowPlayerInfor() => genCtr.OnShowInfor(true);
     public void OnGoesTogames(int value)
     {
         switch(value)
@@ -55,8 +56,6 @@ public class MenuMN : MonoBehaviour
                 break;
         }
     }
-    public void OnToConquer()
-    {
-        genCtr.OnGoesToConquer();
-    }
+    #endregion
+    public void OnToConquer() => genCtr.OnGoesToConquer();
 }
